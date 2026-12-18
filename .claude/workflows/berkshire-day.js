@@ -193,7 +193,7 @@ const [skeptic, treasury] = await parallel([
       `你是 treasury-desk。今天进入裁决、请求资本的事项如下,逐项写一行资本对照(格式见你的岗位定义「资本对照(一行)」):\n` +
       capitalProposals.map((m) => `- ${m.item}(备忘录 ${m.file})`).join('\n') + '\n' +
       `写成 CLAUDE.md 第五节格式的一页备忘录,资本对照放在第 1 节最前面,写入 office/memos/${DATE}-capital.md。` +
-      `来件原文在 ${INBOX};可动用弹药取 office/ledger/float.md 期初表,两条线取 office/ledger/hurdle.md。只摆数,不下结论。\n${MEMO_RETURN}`,
+      `来件原文在 ${INBOX};可动用弹药取 office/ledger/float.md「现金与短期国债」栏,两条线取 office/ledger/hurdle.md。只摆数,不下结论。\n${MEMO_RETURN}`,
       { agentType: 'treasury-desk', label: 'treasury-desk:资本对照', phase: '晨报', schema: MEMO_SCHEMA })
     : Promise.resolve(null),
 ])
@@ -214,7 +214,7 @@ const verdict = await agent(
   `第一步 · 打分:【到期复核】里每一条都要打分,复核记录写在原条目下方。判断卡和旧条目的写法、四个原因码、顺延只许一次,见你的岗位定义「到期复核」。\n` +
   (hasRuling
     ? `第二步 · 裁决:默认答案是不。每条裁决带 1–3 张判断卡(格式见你的岗位定义),新条目不写「复核日期」行。` +
-      `证伪报告里的 J-${YMD}-S 卡原样抄进条目。金额写"占可动用弹药 Y%(取自 float.md 期初表)",对照的机会成本写 hurdle.md 的行名和数值。\n` +
+      `证伪报告里的 J-${YMD}-S 卡原样抄进条目。金额写"占可动用弹药 Y%(取自 float.md「现金与短期国债」栏)",对照的机会成本写 hurdle.md 的行名和数值。\n` +
       `落账:批准的收购 → office/ledger/portfolio.md;浮存金/巨灾数字 → office/ledger/float.md;归入太难筐 → office/ledger/too-hard.md(写缺口类型);` +
       `写了"请对方补"并带日期的 → office/ledger/open-items.md;产生可复用规则的 → office/ledger/precedents.md(每天最多 1 条)。\n`
     : `第二步:今天没有需要裁决的事项,只打分,不另立裁决条目。\n`) +

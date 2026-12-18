@@ -184,7 +184,7 @@ office/
 | `office/ledger/calendar.md` | 哪天开了门、距上次开门几个工作日、调用了哪些岗位,另有「断档记录」 | 主会话 |
 | `office/ledger/open-items.md` | 未结事项:对方欠我们的回复。抽签规则写在文件头 | `chairman` 登记;主会话按 `draw` 的结果落账 |
 | `office/ledger/hurdle.md` | 门槛收益表,两行:「现金基准」(下限)和「对照组」(宪法第 7 条的对照) | 只在月度复盘日立条目修改 |
-| `office/ledger/float.md` | 期初资产负债表(可动用弹药等)+ 浮存金、巨灾敞口 | `ops-insurance`;期初表的变动先在决策日志立条目 |
+| `office/ledger/float.md` | 现金与短期国债(可动用弹药等)+ 浮存金、巨灾敞口 | `ops-insurance` / `treasury-desk`;现金栏变动先在决策日志立条目 |
 | `office/ledger/portfolio.md` | 持仓、买入逻辑、卖出触发条件。当前为空,只能由模拟内的裁决建仓 | `chairman` |
 | `office/ledger/precedents.md` | 判例簿:可复用规则的逐字原话。引用先例写 P 编号 | `chairman`,每天最多 1 条 |
 | `office/ledger/too-hard.md` | 太难筐,带「缺口类型」(封闭词表) | `chairman` |
@@ -193,9 +193,9 @@ office/
 | `office/generator/archetypes.md` | 来件原型牌库 | 只给主会话;岗位 agent 不读 |
 
 **种子数值是虚构的。** 下面这些数都是模拟外设定的种子,标 `[演练·种子·2026-09-25 锁定]`(逐项处简写为 `[演练·种子]`),不对应任何真实公司、真实持仓或市场报价,不构成任何建议:
-- `float.md` 期初表:净值 $3,000 亿、现金底线 $300 亿、可动用弹药 $900 亿等;
+- `float.md` 现金与短期国债栏(11-04 开栏):现金及短债 $6.40 亿、在途承诺 $0.85 亿、现金底线 $3.00 亿、可动用弹药 $2.55 亿;
 - `hurdle.md`:现金基准 4.0%、对照组 9%;
-- `CLAUDE.md` 并购标准 1:税前利润 ≥ $2 亿/年。
+- `CLAUDE.md` 并购标准 1:税前利润 ≥ $500 万/年。
 
 之后的变动只能由模拟内的裁决产生,并留下决策日志条目。
 

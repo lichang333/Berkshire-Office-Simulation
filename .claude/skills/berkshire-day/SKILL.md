@@ -29,7 +29,7 @@ description: 跑一遍伯克希尔总部的一天。开工自检、按种子生�
 1. **阅读**:
    - `CLAUDE.md`:办公室宪法与六条并购标准。
    - `office/ledger/precedents.md`:判例簿。引用先例写 P 编号并附原话。
-   - `office/ledger/hurdle.md` 和 `office/ledger/float.md` 的期初表:「对照组」和「可动用弹药」只从这两个文件取。
+   - `office/ledger/hurdle.md` 和 `office/ledger/float.md` 的「现金与短期国债」栏:「对照组」和「可动用弹药」只从这两个文件取。
 2. **当日来件** `office/inbox/<date>.md`。顺序固定:先回件,再选牌,最后写来件。
    1. **回件**:运行 `python3 tools/office_tool.py draw <date>`。结局由抽签决定,不由任何人决定。逐条按结局处理:
       - **按时 / 坏消息**:写一封回件,标题带 `[回件·OI-00x·抽签 u=N]`,内容与结局一致。按时 = 要的东西交来了;坏消息 = 交来了,但内容是坏消息。
@@ -82,7 +82,7 @@ description: 跑一遍伯克希尔总部的一天。开工自检、按种子生�
 | 有收购来件 | `deal-screener` |
 | 涉及保险/浮存金/巨灾 | `ops-insurance` |
 | 涉及现金安排/回购 | `treasury-desk` |
-| 进入当日裁决、请求资本的事项(收购、资本开支、回购) | `treasury-desk` 另写一行资本对照:占可动用弹药 Y%(float.md 期初表)、预期回报比 hurdle.md「现金基准」「对照组」两条线各高或低多少。格式见 treasury-desk.md「资本对照」 |
+| 进入当日裁决、请求资本的事项(收购、资本开支、回购) | `treasury-desk` 另写一行资本对照:占可动用弹药 Y%(float.md「现金与短期国债」栏)、预期回报比 hurdle.md「现金基准」「对照组」两条线各高或低多少。格式见 treasury-desk.md「资本对照」 |
 | 涉及上市股票 | `investment-analyst` |
 | 子公司异常或资本开支申请 | `ops-noninsurance` |
 | 会计口径/披露 | `cfo-controller` |
@@ -120,7 +120,7 @@ portfolio 为空或全是占位时,巡检结论写「账本为空,无可巡检�
   - 当天就被规矩挡下的来件,不写卡,也不另立条目。
 - **落账**:
   - 批准的收购 → `portfolio.md`。
-  - 浮存金、巨灾数字 → `float.md`,由 `ops-insurance` 晨报时同步。期初表有变动的,先在决策日志立条目,再追加变动记录。
+  - 浮存金、巨灾数字 → `float.md`,由 `ops-insurance` 晨报时同步。「现金与短期国债」栏有变动的,先在决策日志立条目,再追加校准/变动记录。
   - 归入太难筐 → `too-hard.md`,写清"我不懂的具体是哪一点",并填缺口类型。
   - 写了"谁负责 / 请对方补"并带日期的 → `open-items.md`。
   - 产生可复用规则的 → `precedents.md`,每天最多 1 条。
@@ -210,7 +210,7 @@ PY
 - 主责岗位见「变体」。
 
 **digest**(`office/digest/YYYY-MM.md`,写上个月)一页封顶,固定四节:
-1. **规则与先例的增改**:上个月 decisions.md 立的规则、precedents.md 的新增与休眠、hurdle.md 和 float.md 期初表的变动。
+1. **规则与先例的增改**:上个月 decisions.md 立的规则、precedents.md 的新增与休眠、hurdle.md 和 float.md「现金与短期国债」栏的变动。
 2. **太难筐新增**:按缺口类型计数(护城河来源 / 替代成本 / 责任归属 / 周期 / 监管 / 会计口径 / 其他)。
 3. **复核记分**:原样贴 `python3 tools/office_tool.py score` 的输出。n<20 时它只输出"样本不足 n=…"。上个月模拟日(calendar.md 的行数)不足 5 个的,本节写"样本不足"。
 4. **下月到期**:原样贴 `python3 tools/office_tool.py due <date> --ahead 31` 的输出。
@@ -218,7 +218,7 @@ PY
 score 和 due 由主会话运行,原始输出交给 `chief-of-staff` 汇编。①② 从账本里摘,不加评论。
 
 **季度对账**:`cfo-controller` 出一页(CLAUDE.md 第五节格式),核对三样东西接不接得上:
-- float.md 的期初表加变动记录;
+- float.md 的「现金与短期国债」栏加校准/变动记录;
 - hurdle.md;
 - decisions.md 里对应的立账条目。
 
